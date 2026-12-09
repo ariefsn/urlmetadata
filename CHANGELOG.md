@@ -52,8 +52,10 @@ the library gains an audit (`Check`), network diagnostics and a CLI.
   to be passed to an LLM.
 - CLI `cmd/urlmetadata` with these modes: full metadata, `-best`, `-check` and `-trace`. Prebuilt
   binaries are published on each release.
-- Tests (about 97% coverage), a fuzz target, a benchmark, godoc examples, CI, golangci-lint,
-  Dependabot and goreleaser-based releases.
+- Tests (about 96% coverage), a fuzz target, a benchmark, godoc examples, CI, golangci-lint and
+  Dependabot.
+- Automatic releases: a push to `main` whose `Version` (version.go) is not tagged yet is tested,
+  tagged, and published as a GitHub Release with CLI binaries (goreleaser).
 - `LICENSE` (MIT) and `SECURITY.md`.
 
 ### Changed

@@ -1,11 +1,18 @@
 name: Release
 
+# Releases are driven by the Version constant in version.go: when a push to main carries a
+# version that has no tag yet, this workflow tests, tags, and publishes it.
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
   release:
@@ -15,28 +22,61 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: read version
+        id: version
+        run: |
+          tag=$(sed -nE 's/^const Version = "(v[0-9]+\.[0-9]+\.[0-9]+[^"]*)"/\1/p' version.go)
+          if [ -z "$tag" ]; then
+            echo "Could not read Version from version.go" >&2
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+            echo "Tag $tag already exists; nothing to release."
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Releasing $tag"
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/setup-go@v5
+        if: steps.version.outputs.exists == 'false'
         with:
           go-version-file: go.mod
 
       - name: test
+        if: steps.version.outputs.exists == 'false'
         run: go test -race -count=1 ./...
 
       - name: release notes from CHANGELOG.md
+        if: steps.version.outputs.exists == 'false'
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
         run: |
-          version="${GITHUB_REF_NAME#v}"
+          version="${TAG#v}"
           awk -v v="$version" '
             /^## \[/ { p = (index($0, "[" v "]") > 0); next }
             /^\[.*\]: / { next }
             p
           ' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
           if [ ! -s "$RUNNER_TEMP/notes.md" ]; then
-            echo "No CHANGELOG.md section for $version" >&2
+            echo "CHANGELOG.md has no section for [$version]" >&2
             exit 1
           fi
           cat "$RUNNER_TEMP/notes.md"
 
+      - name: create tag
+        if: steps.version.outputs.exists == 'false'
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$TAG" -m "$TAG"
+          git push origin "$TAG"
+
       - uses: goreleaser/goreleaser-action@v6
+        if: steps.version.outputs.exists == 'false'
         with:
           version: "~> v2"
           args: release --clean --release-notes ${{ runner.temp }}/notes.md
@@ -44,4 +84,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: warm the Go module proxy
-        run: curl -fsS "https://proxy.golang.org/github.com/ariefsn/url-metadata/@v/${GITHUB_REF_NAME}.info"
+        if: steps.version.outputs.exists == 'false'
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: curl -fsS "https://proxy.golang.org/github.com/ariefsn/url-metadata/@v/${TAG}.info"

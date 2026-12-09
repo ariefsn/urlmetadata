@@ -369,4 +369,18 @@ make fuzz    # 30s fuzzing of ParseHTML
 make golden  # refresh testdata/check_golden.json
 ```
 
+### Releasing
+
+Releases are automatic. To publish a new version:
+
+1. Bump `Version` in [version.go](version.go) (e.g. `v1.1.0`).
+2. Add a `## [1.1.0] - YYYY-MM-DD` section to [CHANGELOG.md](CHANGELOG.md). A test fails if it is
+   missing.
+3. Push to `main`.
+
+The [Release workflow](.github/workflows/release.yml) sees that `v1.1.0` has no tag yet. It runs
+the tests, creates and pushes the tag, publishes a GitHub Release (with the CHANGELOG section as
+notes and CLI binaries for Linux, macOS and Windows), and warms the Go module proxy. Pushes whose
+version is already tagged do nothing.
+
 See [CHANGELOG.md](CHANGELOG.md) for release notes. MIT licensed, see [LICENSE](LICENSE).

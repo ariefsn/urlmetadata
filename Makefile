@@ -1,4 +1,9 @@
-.PHONY: test cover lint fmt fuzz bench build golden
+.PHONY: test cover lint fmt fuzz bench build golden snapshot
+
+# Local dry run of the release build (no tag, no publish).
+snapshot:
+	goreleaser release --snapshot --clean --skip=publish
+
 
 test:
 	go test -race -count=1 ./...
