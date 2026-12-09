@@ -60,9 +60,8 @@ the library gains an audit (`Check`), network diagnostics and a CLI.
 
 ### Changed
 
-- **The module path is now `github.com/ariefsn/url-metadata`** (it matches the repository; the
-  v0.0.2 path `github.com/ariefsn/urlmetadata` did not). The package name is still
-  `urlmetadata`.
+- The module path stays `github.com/ariefsn/urlmetadata` (as in v0.0.2), which matches the
+  repository; the README now uses it too.
 - `Parse` uses `SafeClient` with a 10 s timeout instead of `http.DefaultClient`. It reads at
   most 1 MiB, sends a User-Agent, and accepts bare domains.
 - `Parse` returns an error for non-2xx responses and for non-HTML content types.
@@ -106,6 +105,6 @@ the library gains an audit (`Check`), network diagnostics and a CLI.
 - Initial release: `Parse(url, opts)` with title, description, Open Graph, Twitter card, icon,
   theme-color, color-scheme and viewport extraction.
 
-[1.0.0]: https://github.com/ariefsn/url-metadata/compare/v0.0.2...v1.0.0
-[0.0.2]: https://github.com/ariefsn/url-metadata/compare/v0.0.1...v0.0.2
-[0.0.1]: https://github.com/ariefsn/url-metadata/releases/tag/v0.0.1
+[1.0.0]: https://github.com/ariefsn/urlmetadata/compare/v0.0.2...v1.0.0
+[0.0.2]: https://github.com/ariefsn/urlmetadata/compare/v0.0.1...v0.0.2
+[0.0.1]: https://github.com/ariefsn/urlmetadata/releases/tag/v0.0.1

@@ -49,13 +49,13 @@ func TestDialControl(t *testing.T) {
 func TestSafeClient(t *testing.T) {
 	hops := 0
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		switch {
-		case r.URL.Path == "/loop":
+		switch r.URL.Path {
+		case "/loop":
 			hops++
 			http.Redirect(w, r, "/loop", http.StatusFound)
-		case r.URL.Path == "/ftp":
+		case "/ftp":
 			http.Redirect(w, r, "ftp://example.com/", http.StatusFound)
-		case r.URL.Path == "/slow":
+		case "/slow":
 			time.Sleep(300 * time.Millisecond)
 		default:
 			w.Write([]byte("ok"))

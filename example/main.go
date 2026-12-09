@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/ariefsn/url-metadata"
+	"github.com/ariefsn/urlmetadata"
 )
 
 func main() {

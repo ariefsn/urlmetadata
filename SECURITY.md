@@ -10,7 +10,7 @@ Only the latest `v1.x` release gets security fixes.
 ## Reporting a vulnerability
 
 Please do **not** open a public issue. Use GitHub's
-[private vulnerability reporting](https://github.com/ariefsn/url-metadata/security/advisories/new)
+[private vulnerability reporting](https://github.com/ariefsn/urlmetadata/security/advisories/new)
 and include:
 
 - the URL or HTML that triggers the problem (or a minimal reproduction),

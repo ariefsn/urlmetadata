@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">urlmetadata</title>
+  <defs>
+    <linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="256" y2="256">
+      <stop offset="0" stop-color="#3B5BDB"/>
+      <stop offset="1" stop-color="#0CA678"/>
+    </linearGradient>
+  </defs>
+
+  <!-- background tile -->
+  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+
+  <!-- page card -->
+  <rect x="46" y="44" width="136" height="168" rx="14" fill="#FFFFFF"/>
+  <!-- browser bar -->
+  <rect x="46" y="44" width="136" height="30" rx="14" fill="#E7ECFF"/>
+  <rect x="46" y="60" width="136" height="14" fill="#E7ECFF"/>
+  <circle cx="64" cy="59" r="5" fill="#3B5BDB"/>
+  <rect x="76" y="54" width="62" height="10" rx="5" fill="#B8C4F5"/>
+
+  <!-- preview image block -->
+  <rect x="62" y="88" width="104" height="44" rx="8" fill="#D3F9E8"/>
+  <path d="M70 126 L92 104 L106 117 L118 108 L158 126 Z" fill="#0CA678"/>
+  <circle cx="146" cy="100" r="6" fill="#0CA678"/>
+
+  <!-- title + description lines -->
+  <rect x="62" y="144" width="88" height="10" rx="5" fill="#3B5BDB"/>
+  <rect x="62" y="162" width="104" height="8" rx="4" fill="#C5CCE0"/>
+  <rect x="62" y="178" width="72" height="8" rx="4" fill="#C5CCE0"/>
+
+  <!-- magnifier: a background-coloured halo separates it from the card -->
+  <circle cx="176" cy="172" r="30" fill="none" stroke="url(#bg)" stroke-width="26"/>
+  <path d="M198 194 L218 214" stroke="url(#bg)" stroke-width="28" stroke-linecap="round"/>
+  <circle cx="176" cy="172" r="30" fill="#E7ECFF" stroke="#FFFFFF" stroke-width="12"/>
+  <path d="M164 166 A14 14 0 0 1 178 152" fill="none" stroke="#3B5BDB" stroke-width="5" stroke-linecap="round"/>
+  <path d="M198 194 L218 214" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round"/>
+</svg>

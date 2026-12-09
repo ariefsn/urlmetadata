@@ -5,7 +5,7 @@ import (
 	"net/url"
 	"strings"
 
-	urlmetadata "github.com/ariefsn/url-metadata"
+	urlmetadata "github.com/ariefsn/urlmetadata"
 )
 
 func ExampleParseHTML() {

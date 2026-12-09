@@ -45,7 +45,7 @@ func NormalizeURL(input string, opts ...NormalizeOptions) (*url.URL, error) {
 
 	u, err := url.Parse(s)
 	if err != nil {
-		return nil, fmt.Errorf("%w: %v", ErrInvalidURL, err)
+		return nil, fmt.Errorf("%w: %w", ErrInvalidURL, err)
 	}
 	u.Scheme = strings.ToLower(u.Scheme)
 	if u.Scheme != "http" && u.Scheme != "https" {
@@ -69,7 +69,7 @@ func NormalizeURL(input string, opts ...NormalizeOptions) (*url.URL, error) {
 	} else {
 		ascii, err := idna.Lookup.ToASCII(host)
 		if err != nil {
-			return nil, fmt.Errorf("%w: host %q: %v", ErrInvalidURL, host, err)
+			return nil, fmt.Errorf("%w: host %q: %w", ErrInvalidURL, host, err)
 		}
 		host = ascii
 	}

@@ -50,7 +50,7 @@ type UrlMetadataParseOptions struct {
 	Client *http.Client
 	// Context for Parse. ParseContext's argument takes precedence.
 	Context context.Context
-	// UserAgent header. Default: "urlmetadata/<Version> (+https://github.com/ariefsn/url-metadata)".
+	// UserAgent header. Default: "urlmetadata/<Version> (+https://github.com/ariefsn/urlmetadata)".
 	UserAgent string
 	// AcceptLanguage header, e.g. "id,en;q=0.8".
 	AcceptLanguage string
@@ -83,7 +83,7 @@ func (o *UrlMetadataParseOptions) defaults() {
 		o.Client = defaultClient()
 	}
 	if o.UserAgent == "" {
-		o.UserAgent = "urlmetadata/" + Version + " (+https://github.com/ariefsn/url-metadata)"
+		o.UserAgent = "urlmetadata/" + Version + " (+https://github.com/ariefsn/urlmetadata)"
 	}
 	if o.MaxBytes <= 0 {
 		o.MaxBytes = DefaultMaxBytes
@@ -260,7 +260,7 @@ func fetchOnce(ctx context.Context, u *url.URL, opt UrlMetadataParseOptions, max
 	}
 	req, err := http.NewRequestWithContext(rctx, http.MethodGet, u.String(), nil)
 	if err != nil {
-		return nil, fmt.Errorf("%w: %v", ErrInvalidURL, err)
+		return nil, fmt.Errorf("%w: %w", ErrInvalidURL, err)
 	}
 	req.Header.Set("User-Agent", opt.UserAgent)
 	req.Header.Set("Accept", accept)
@@ -394,7 +394,7 @@ func checkHTTPRedirect(ctx context.Context, client *http.Client, pageURL, ua str
 		return false, false
 	}
 	_, _ = io.Copy(io.Discard, io.LimitReader(res.Body, 64<<10))
-	res.Body.Close()
+	_ = res.Body.Close()
 	if res.StatusCode >= 300 && res.StatusCode < 400 {
 		loc, err := res.Location()
 		return err == nil && loc.Scheme == "https", true

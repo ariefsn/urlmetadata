@@ -1,4 +1,4 @@
-module github.com/ariefsn/url-metadata
+module github.com/ariefsn/urlmetadata
 
 go 1.27
 

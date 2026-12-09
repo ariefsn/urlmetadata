@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	urlmetadata "github.com/ariefsn/url-metadata"
+	urlmetadata "github.com/ariefsn/urlmetadata"
 )
 
 func server(t *testing.T) *httptest.Server {

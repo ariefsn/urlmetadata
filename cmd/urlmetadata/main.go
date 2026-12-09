@@ -17,7 +17,7 @@ import (
 	"text/tabwriter"
 	"time"
 
-	urlmetadata "github.com/ariefsn/url-metadata"
+	urlmetadata "github.com/ariefsn/urlmetadata"
 )
 
 type summary struct {
@@ -157,7 +157,7 @@ func printTrace(w io.Writer, m *urlmetadata.UrlMetadata) {
 		}
 		fmt.Fprintf(tw, "  %s\t%.1f ms\t%s\n", r.name, r.v, mark)
 	}
-	tw.Flush()
+	_ = tw.Flush()
 	for _, h := range n.Redirects {
 		fmt.Fprintf(w, "  redirect %d %s -> %s (%.1f ms)\n", h.Status, h.URL, h.Location, h.TotalMs)
 	}

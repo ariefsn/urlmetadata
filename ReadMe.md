@@ -1,7 +1,13 @@
-# url-metadata
+<h1 align="center">
+  <img src="assets/logo.svg" alt="urlmetadata" width="560">
+</h1>
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/ariefsn/url-metadata.svg)](https://pkg.go.dev/github.com/ariefsn/url-metadata)
-[![CI](https://github.com/ariefsn/url-metadata/actions/workflows/ci.yml/badge.svg)](https://github.com/ariefsn/url-metadata/actions/workflows/ci.yml)
+<p align="center">
+  <a href="https://pkg.go.dev/github.com/ariefsn/urlmetadata"><img src="https://pkg.go.dev/badge/github.com/ariefsn/urlmetadata.svg" alt="Go Reference"></a>
+  <a href="https://github.com/ariefsn/urlmetadata/actions/workflows/ci.yml"><img src="https://github.com/ariefsn/urlmetadata/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/ariefsn/urlmetadata/releases"><img src="https://img.shields.io/github/v/release/ariefsn/urlmetadata" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a>
+</p>
 
 Fetch and parse a web page's metadata (title, description, Open Graph, Twitter cards, icons,
 JSON-LD, manifest), audit it for SEO and performance, and measure the network. It is safe to use
@@ -47,23 +53,23 @@ on URLs typed by users. It ships as a Go library and as a CLI.
 Library:
 
 ```sh
-go get github.com/ariefsn/url-metadata
+go get github.com/ariefsn/urlmetadata
 ```
 
 The package name is `urlmetadata`:
 
 ```go
-import urlmetadata "github.com/ariefsn/url-metadata"
+import urlmetadata "github.com/ariefsn/urlmetadata"
 ```
 
 CLI:
 
 ```sh
-go install github.com/ariefsn/url-metadata/cmd/urlmetadata@latest
+go install github.com/ariefsn/urlmetadata/cmd/urlmetadata@latest
 ```
 
 Prebuilt binaries for Linux, macOS and Windows are on the
-[releases page](https://github.com/ariefsn/url-metadata/releases).
+[releases page](https://github.com/ariefsn/urlmetadata/releases).
 
 ## Quick start
 
@@ -108,7 +114,7 @@ value is safe.
 |---|---|---|
 | `Client` | shared `SafeClient()` | HTTP client for every request |
 | `Context` | `context.Background()` | used by `Parse` (ParseContext takes it as an argument) |
-| `UserAgent` | `urlmetadata/v1.0.0 (+https://github.com/ariefsn/url-metadata)` | |
+| `UserAgent` | `urlmetadata/v1.0.0 (+https://github.com/ariefsn/urlmetadata)` | |
 | `AcceptLanguage` | none | e.g. `"id,en;q=0.8"` |
 | `MaxBytes` | 1 MiB | HTML bytes read; `Truncated` is set when the cap is hit |
 | `Retries` | 0 | retries on 5xx and timeouts, with exponential backoff from 200 ms |
@@ -350,8 +356,7 @@ The exit code is 1 when any URL fails; results for the other URLs are still prin
 
 ## Upgrading from v0
 
-- The module path is now `github.com/ariefsn/url-metadata`; the package name `urlmetadata` is
-  unchanged.
+- The module path is unchanged: `github.com/ariefsn/urlmetadata`. Just bump to `@v1.0.0`.
 - `Parse` no longer uses `http.DefaultClient`: it uses `SafeClient`, a 1 MiB cap, and returns
   errors for non-2xx and non-HTML responses. Pass `AllowIP: true` and
   `Client: SafeClient(WithAllowPrivate())` for local development servers.
@@ -384,3 +389,6 @@ notes and CLI binaries for Linux, macOS and Windows), and warms the Go module pr
 version is already tagged do nothing.
 
 See [CHANGELOG.md](CHANGELOG.md) for release notes. MIT licensed, see [LICENSE](LICENSE).
+
+The logo and icon are in [assets/](assets/): `logo.svg` (wordmark) and `icon.svg` (256×256
+square, usable as an avatar or social image).

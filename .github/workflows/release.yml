@@ -18,12 +18,14 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: read version
         id: version
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           tag=$(sed -nE 's/^const Version = "(v[0-9]+\.[0-9]+\.[0-9]+[^"]*)"/\1/p' version.go)
           if [ -z "$tag" ]; then
@@ -31,15 +33,25 @@ jobs:
             exit 1
           fi
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
-          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
-            echo "Tag $tag already exists; nothing to release."
+
+          # "exists" means the GitHub Release exists; a tag without a release (e.g. a failed
+          # earlier run) is released again from the tagged commit.
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists; nothing to do."
             echo "exists=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "exists=false" >> "$GITHUB_OUTPUT"
+          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+            echo "Tag $tag exists without a release; releasing the tagged commit."
+            echo "tagged=true" >> "$GITHUB_OUTPUT"
+            git checkout -q "$tag"
           else
-            echo "Releasing $tag"
-            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "Releasing $tag from $(git rev-parse --short HEAD)."
+            echo "tagged=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         if: steps.version.outputs.exists == 'false'
         with:
           go-version-file: go.mod
@@ -66,7 +78,7 @@ jobs:
           cat "$RUNNER_TEMP/notes.md"
 
       - name: create tag
-        if: steps.version.outputs.exists == 'false'
+        if: steps.version.outputs.exists == 'false' && steps.version.outputs.tagged == 'false'
         env:
           TAG: ${{ steps.version.outputs.tag }}
         run: |
@@ -75,7 +87,14 @@ jobs:
           git tag -a "$TAG" -m "$TAG"
           git push origin "$TAG"
 
-      - uses: goreleaser/goreleaser-action@v6
+      - name: check the tree is clean
+        if: steps.version.outputs.exists == 'false'
+        run: |
+          # goreleaser refuses a dirty tree; print it so a failure is easy to read.
+          git status --porcelain
+          test -z "$(git status --porcelain)"
+
+      - uses: goreleaser/goreleaser-action@v7
         if: steps.version.outputs.exists == 'false'
         with:
           version: "~> v2"
@@ -87,4 +106,4 @@ jobs:
         if: steps.version.outputs.exists == 'false'
         env:
           TAG: ${{ steps.version.outputs.tag }}
-        run: curl -fsS "https://proxy.golang.org/github.com/ariefsn/url-metadata/@v/${TAG}.info"
+        run: curl -fsS "https://proxy.golang.org/github.com/ariefsn/urlmetadata/@v/${TAG}.info"

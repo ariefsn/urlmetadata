@@ -73,10 +73,10 @@ func ProbeImage(ctx context.Context, client *http.Client, imageURL string) *UrlM
 	}
 	info.OK = true
 
-	switch {
-	case mt == "image/svg+xml":
+	switch mt {
+	case "image/svg+xml":
 		// Vector: no intrinsic pixel size.
-	case mt == "image/x-icon" || mt == "image/vnd.microsoft.icon":
+	case "image/x-icon", "image/vnd.microsoft.icon":
 		info.Width, info.Height = icoSize(b)
 	default:
 		if cfg, _, err := image.DecodeConfig(bytes.NewReader(b)); err == nil {
@@ -177,7 +177,7 @@ func probeAsset(ctx context.Context, client *http.Client, a *AssetInfo, ua strin
 	start := time.Now()
 	res, err := do(http.MethodHead, false)
 	if err == nil && (res.StatusCode == http.StatusMethodNotAllowed || res.StatusCode == http.StatusNotImplemented) {
-		res.Body.Close()
+		_ = res.Body.Close()
 		res, err = do(http.MethodGet, true)
 	}
 	a.TotalMs = ms(start, time.Now())
@@ -186,7 +186,7 @@ func probeAsset(ctx context.Context, client *http.Client, a *AssetInfo, ua strin
 		return
 	}
 	_, _ = io.Copy(io.Discard, io.LimitReader(res.Body, 4<<10))
-	res.Body.Close()
+	_ = res.Body.Close()
 	a.Status = res.StatusCode
 	a.Size = totalSize(res)
 	a.Encoding = strings.ToLower(res.Header.Get("Content-Encoding"))
