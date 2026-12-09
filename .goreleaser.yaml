@@ -32,7 +32,5 @@ checksum:
 changelog:
   disable: true
 
-release:
-  github:
-    owner: ariefsn
-    name: urlmetadata
+# No release.github block: the repository is taken from the git remote of the CI checkout, so a
+# renamed repository cannot send uploads to a stale name.

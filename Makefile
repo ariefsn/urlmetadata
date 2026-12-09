@@ -1,4 +1,4 @@
-.PHONY: test cover lint fmt fuzz bench build golden snapshot
+.PHONY: test cover lint tools fmt fuzz bench build golden snapshot
 
 # Local dry run of the release build (no tag, no publish).
 snapshot:
@@ -12,10 +12,16 @@ cover:
 	go test -count=1 -coverprofile=coverage.out ./...
 	go tool cover -func=coverage.out | tail -1
 
+# golangci-lint must be built with a Go at least as new as go.mod (Homebrew builds may be older).
+GOLANGCI_LINT ?= $(shell go env GOPATH)/bin/golangci-lint
+
+tools:
+	go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest
+
 lint:
 	gofmt -l . | (! grep .)
 	go vet ./...
-	golangci-lint run ./...
+	$(GOLANGCI_LINT) run ./...
 
 fmt:
 	gofmt -w .

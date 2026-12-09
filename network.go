@@ -165,8 +165,8 @@ func (t *tracer) build(res *http.Response, end time.Time, bytesRead int64) *UrlM
 	// Redirect chain from the response's request history.
 	var chain []*http.Response
 	// Earlier responses in the chain were already closed by http.Client when it followed them.
-	for r := res.Request; r != nil && r.Response != nil; r = r.Response.Request { //nolint:bodyclose
-		chain = append([]*http.Response{r.Response}, chain...)
+	for r := res.Request; r != nil && r.Response != nil; r = r.Response.Request {
+		chain = append([]*http.Response{r.Response}, chain...) //nolint:bodyclose // closed by http.Client
 	}
 	for i, prev := range chain {
 		hop := NetworkHop{URL: prev.Request.URL.String(), Status: prev.StatusCode, Location: prev.Header.Get("Location")}
