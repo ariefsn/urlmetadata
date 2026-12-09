@@ -4,21 +4,24 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/ariefsn/urlmetadata"
+	"github.com/ariefsn/url-metadata"
 )
 
 func main() {
-	url := "https://github.com/ariefsn"
-
-	opt := urlmetadata.UrlMetadataParseOptions{
-		Body: false,
-	}
-	meta, err := urlmetadata.Parse(url, opt)
+	meta, err := urlmetadata.Parse("github.com/ariefsn", urlmetadata.UrlMetadataParseOptions{
+		ProbeImages: true,
+	})
 	if err != nil {
 		fmt.Println("Err", err)
+		return
 	}
 
-	b, _ := json.MarshalIndent(meta, "", "  ")
+	fmt.Println("Title:", meta.BestTitle())
+	fmt.Println("Image:", meta.BestImage())
+	if ic := meta.BestIcon(); ic != nil {
+		fmt.Println("Icon: ", ic.Href)
+	}
 
+	b, _ := json.MarshalIndent(urlmetadata.Check(meta), "", "  ")
 	fmt.Println(string(b))
 }

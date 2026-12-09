@@ -1,0 +1,123 @@
+{
+  "url": "https://shop.example.com/",
+  "score": 89,
+  "summary": {
+    "errors": 0,
+    "warnings": 3,
+    "infos": 3,
+    "passed": 23,
+    "skipped": 7
+  },
+  "findings": [
+    {
+      "id": "title.too_short",
+      "category": "basic",
+      "severity": "warning",
+      "message": "The title is too short to describe the page.",
+      "current": "4 characters",
+      "expected": "10-60 characters",
+      "recommendation": "Expand the title with the main keyword and the brand."
+    },
+    {
+      "id": "perf.ttfb.slow",
+      "category": "performance",
+      "severity": "warning",
+      "message": "The server is slow to respond (time to first byte).",
+      "current": "950 ms",
+      "expected": "\u003c 800 ms",
+      "recommendation": "Cache rendered pages or put a CDN in front of the origin."
+    },
+    {
+      "id": "perf.compression.missing",
+      "category": "performance",
+      "severity": "warning",
+      "message": "The HTML is served uncompressed.",
+      "current": "identity",
+      "expected": "gzip or br",
+      "recommendation": "Enable gzip or Brotli compression for text/html."
+    },
+    {
+      "id": "og.image.alt.missing",
+      "category": "opengraph",
+      "severity": "info",
+      "message": "og:image has no alt text.",
+      "expected": "og:image:alt",
+      "recommendation": "Add og:image:alt describing the image for accessibility."
+    },
+    {
+      "id": "perf.redirects.chain",
+      "category": "performance",
+      "severity": "info",
+      "message": "The URL goes through 1 redirect(s) before the page.",
+      "current": "http://shop.example.com/ (301) -\u003e https://shop.example.com/",
+      "expected": "0-1 redirects",
+      "recommendation": "Link and redirect straight to the final URL (scheme + host + trailing slash in one hop)."
+    },
+    {
+      "id": "perf.cache.missing",
+      "category": "performance",
+      "severity": "info",
+      "message": "The HTML has no caching headers.",
+      "expected": "Cache-Control / ETag",
+      "recommendation": "Send Cache-Control (and ETag or Last-Modified) so CDNs and browsers can revalidate."
+    }
+  ],
+  "skipped": [
+    "og.image.probe",
+    "icon.probe",
+    "hreflang",
+    "perf.http_to_https",
+    "perf.http2",
+    "perf.tls",
+    "perf.assets"
+  ],
+  "facts": {
+    "url": "https://shop.example.com/",
+    "statusCode": 200,
+    "title": "Shop",
+    "titleLength": 4,
+    "description": "Handmade ceramics, textiles and wooden goods from independent makers, shipped worldwide.",
+    "descriptionLength": 88,
+    "lang": "en",
+    "charset": "utf-8",
+    "canonical": "https://shop.example.com/",
+    "openGraph": {
+      "description": "Handmade goods from independent makers.",
+      "image": "https://shop.example.com/og.jpg",
+      "siteName": "Example Shop",
+      "title": "Example Shop",
+      "type": "website",
+      "url": "https://shop.example.com/"
+    },
+    "twitter": {
+      "card": "summary_large_image"
+    },
+    "bestTitle": "Example Shop",
+    "bestDescription": "Handmade goods from independent makers.",
+    "bestImage": "https://shop.example.com/og.jpg",
+    "bestIcon": "https://shop.example.com/icon.svg",
+    "iconCount": 3,
+    "jsonLdTypes": [
+      "WebSite",
+      "Organization",
+      "BreadcrumbList"
+    ],
+    "manifest": "https://shop.example.com/site.webmanifest",
+    "themeColor": "#336699",
+    "network": {
+      "timing": {
+        "dnsMs": 12,
+        "connectMs": 30,
+        "tlsMs": 45,
+        "ttfbMs": 950,
+        "downloadMs": 20,
+        "redirectMs": 120,
+        "totalMs": 1177
+      },
+      "slowest": "ttfb",
+      "redirectCount": 1,
+      "protocol": "HTTP/1.1",
+      "htmlBytes": 40000
+    }
+  }
+}
