@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="t">
+  <title id="t">urlmetadata: safe URL metadata for Go</title>
+  <defs>
+    <linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="256" y2="256">
+      <stop offset="0" stop-color="#3B5BDB"/>
+      <stop offset="1" stop-color="#0CA678"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.18" cy="0.2" r="0.6">
+      <stop offset="0" stop-color="#3B5BDB" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#3B5BDB" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.9" cy="0.95" r="0.6">
+      <stop offset="0" stop-color="#0CA678" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#0CA678" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#FFFFFF" fill-opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <!-- background -->
+  <rect width="1280" height="640" fill="#0B1220"/>
+  <rect width="1280" height="640" fill="url(#glowA)"/>
+  <rect width="1280" height="640" fill="url(#glowB)"/>
+  <rect width="1280" height="640" fill="url(#dots)"/>
+
+  <!-- icon (same artwork as icon.svg), 300px -->
+  <g transform="translate(110 170) scale(1.171875)">
+    <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+    <rect x="46" y="44" width="136" height="168" rx="14" fill="#FFFFFF"/>
+    <rect x="46" y="44" width="136" height="30" rx="14" fill="#E7ECFF"/>
+    <rect x="46" y="60" width="136" height="14" fill="#E7ECFF"/>
+    <circle cx="64" cy="59" r="5" fill="#3B5BDB"/>
+    <rect x="76" y="54" width="62" height="10" rx="5" fill="#B8C4F5"/>
+    <rect x="62" y="88" width="104" height="44" rx="8" fill="#D3F9E8"/>
+    <path d="M70 126 L92 104 L106 117 L118 108 L158 126 Z" fill="#0CA678"/>
+    <circle cx="146" cy="100" r="6" fill="#0CA678"/>
+    <rect x="62" y="144" width="88" height="10" rx="5" fill="#3B5BDB"/>
+    <rect x="62" y="162" width="104" height="8" rx="4" fill="#C5CCE0"/>
+    <rect x="62" y="178" width="72" height="8" rx="4" fill="#C5CCE0"/>
+    <circle cx="176" cy="172" r="30" fill="none" stroke="url(#bg)" stroke-width="26"/>
+    <path d="M198 194 L218 214" stroke="url(#bg)" stroke-width="28" stroke-linecap="round"/>
+    <circle cx="176" cy="172" r="30" fill="#E7ECFF" stroke="#FFFFFF" stroke-width="12"/>
+    <path d="M164 166 A14 14 0 0 1 178 152" fill="none" stroke="#3B5BDB" stroke-width="5" stroke-linecap="round"/>
+    <path d="M198 194 L218 214" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round"/>
+  </g>
+
+  <!-- wordmark -->
+  <text x="480" y="262" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="96" font-weight="700"
+        fill="#8EA2FF">url<tspan fill="#38D9A9">metadata</tspan></text>
+
+  <!-- tagline -->
+  <text x="484" y="322" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="32" fill="#E9ECF5">
+    Safe URL metadata for Go · SEO audit · CLI
+  </text>
+
+  <!-- feature chips -->
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" fill="#DDE3F5">
+    <rect x="484" y="356" width="168" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.18"/>
+    <text x="568" y="385" text-anchor="middle">Open Graph</text>
+    <rect x="664" y="356" width="120" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.18"/>
+    <text x="724" y="385" text-anchor="middle">Icons</text>
+    <rect x="796" y="356" width="128" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.18"/>
+    <text x="860" y="385" text-anchor="middle">JSON-LD</text>
+    <rect x="936" y="356" width="166" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.18"/>
+    <text x="1019" y="385" text-anchor="middle">SEO Check</text>
+
+    <rect x="484" y="412" width="206" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.18"/>
+    <text x="587" y="441" text-anchor="middle">Network timing</text>
+    <rect x="702" y="412" width="180" height="44" rx="22" fill="#0CA678" fill-opacity="0.18" stroke="#38D9A9" stroke-opacity="0.6"/>
+    <text x="792" y="441" text-anchor="middle" fill="#B2F2DA">SSRF-safe</text>
+    <rect x="894" y="412" width="100" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.18"/>
+    <text x="944" y="441" text-anchor="middle">CLI</text>
+  </g>
+
+  <!-- install line -->
+  <rect x="484" y="484" width="618" height="56" rx="12" fill="#000000" fill-opacity="0.45" stroke="#FFFFFF" stroke-opacity="0.12"/>
+  <text x="508" y="520" font-family="Menlo, Monaco, Courier New, monospace" font-size="24" fill="#8EA2FF">$ <tspan fill="#E9ECF5">go get github.com/ariefsn/urlmetadata</tspan></text>
+</svg>

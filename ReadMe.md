@@ -390,5 +390,6 @@ version is already tagged do nothing.
 
 See [CHANGELOG.md](CHANGELOG.md) for release notes. MIT licensed, see [LICENSE](LICENSE).
 
-The logo and icon are in [assets/](assets/): `logo.svg` (wordmark) and `icon.svg` (256×256
-square, usable as an avatar or social image).
+The logo and icon are in [assets/](assets/): `logo.svg` (wordmark), `icon.svg` (256×256
+square, usable as an avatar) and `social-preview.png` / `.svg` (1280×640, the repository's social
+preview image).
